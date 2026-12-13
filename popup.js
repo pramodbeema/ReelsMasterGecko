@@ -3,6 +3,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const seekDisplay = document.getElementById('seek-duration-val');
     const quickBtns = document.querySelectorAll('.seek-chip');
     const autoScrollToggle = document.getElementById('auto-scroll-toggle');
+    const autoUnmuteToggle = document.getElementById('auto-unmute-toggle');
 
     // ── SEEK DURATION ──────────────────────────────────────────────────
     function updateValue(val) {
@@ -30,10 +31,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Load initial settings
     if (typeof chrome !== 'undefined' && chrome.storage && chrome.storage.local) {
-        chrome.storage.local.get({ seekDuration: 5, autoScroll: false }, (res) => {
+        chrome.storage.local.get({ seekDuration: 5, autoScroll: false, autoUnmute: false }, (res) => {
             if (res) {
                 updateValue(res.seekDuration || 5);
                 if (autoScrollToggle) autoScrollToggle.checked = Boolean(res.autoScroll);
+                if (autoUnmuteToggle) autoUnmuteToggle.checked = Boolean(res.autoUnmute);
             }
         });
     } else {
@@ -41,6 +43,9 @@ document.addEventListener('DOMContentLoaded', () => {
         updateValue(storedSeek);
         if (autoScrollToggle) {
             autoScrollToggle.checked = localStorage.getItem('reels_master_auto_scroll') === 'true';
+        }
+        if (autoUnmuteToggle) {
+            autoUnmuteToggle.checked = localStorage.getItem('reels_master_auto_unmute') === 'true';
         }
     }
 
@@ -63,6 +68,18 @@ document.addEventListener('DOMContentLoaded', () => {
                 chrome.storage.local.set({ autoScroll: isChecked });
             } else {
                 localStorage.setItem('reels_master_auto_scroll', isChecked);
+            }
+        });
+    }
+
+    // ── AUTO-UNMUTE TOGGLE (IG & FB) ───────────────────────────────────
+    if (autoUnmuteToggle) {
+        autoUnmuteToggle.addEventListener('change', (e) => {
+            const isChecked = e.target.checked;
+            if (typeof chrome !== 'undefined' && chrome.storage && chrome.storage.local) {
+                chrome.storage.local.set({ autoUnmute: isChecked });
+            } else {
+                localStorage.setItem('reels_master_auto_unmute', isChecked);
             }
         });
     }

@@ -11,8 +11,8 @@ $files = @(
     "icon_master.png", "icon_master.svg", "LICENSE"
 )
 
-$zipName = "ReelsMasterGecko-v2.1.0-firefox.zip"
-$xpiName = "ReelsMasterGecko-v2.1.0-firefox.xpi"
+$zipName = "ReelsMasterGecko-v2.2.0-firefox.zip"
+$xpiName = "ReelsMasterGecko-v2.2.0-firefox.xpi"
 
 Remove-Item -Path $zipName, $xpiName -ErrorAction SilentlyContinue
 Compress-Archive -Path $files -DestinationPath $zipName -Force

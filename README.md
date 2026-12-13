@@ -1,4 +1,4 @@
-# Reels Master for Firefox (Gecko) - v2.1.0
+# Reels Master for Firefox (Gecko) - v2.2.0
 
 [![Firefox Add-ons](https://img.shields.io/badge/Firefox-Add--ons-FF7139?logo=firefox-browser&logoColor=white)](https://addons.mozilla.org/en-US/firefox/addon/reels-master-gecko/)
 [![GitHub Repo](https://img.shields.io/badge/GitHub-ReelsMasterGecko-blue?logo=github)](https://github.com/pramodbeema/ReelsMasterGecko)
@@ -54,8 +54,10 @@ Use **arrow keys** (← →) to seek with visual feedback. Set your desired seek
 ### 6. ⏮️ Restart from Beginning (All 3 Platforms)
 Press **0** to restart the current video from the beginning (`0:00`).
 
-### 7. 🔇 Volume & Mute Controls (All 3 Platforms)
-Press **M** to quickly toggle audio mute/unmute, and use **Shift + ↑ / ↓** to adjust volume smoothly with on-screen percentage feedback.
+### 7. 🔊 Auto-Unmute & Persistent Audio (Instagram & Facebook)
+- **Auto-Unmute Toggle**: Enable **Auto-Unmute (IG & FB)** directly in the extension popup to automatically unmute Instagram and Facebook Reels/videos.
+- **Persistent Unmute Across Reels**: Unmuting a Reel (via `M` or the player's unmute button) keeps subsequent Reels unmuted as you navigate with `ArrowDown` or Auto-Scroll.
+- Press **M** to quickly toggle audio mute/unmute across all platforms.
 
 ### 8. 🎧 Audio Track Navigator (YouTube)
 Press **A** to open the audio track selection menu with full keyboard navigation (↑/↓ + Enter, number keys 1–9, or press 'a' again to cycle).
@@ -82,6 +84,13 @@ Convert YouTube Shorts or Reels to regular video format with the on-screen Conve
 | **C** | Toggle Captions / Subtitles | YouTube, Instagram, Facebook |
 | **A** | Open audio track menu / cycle tracks | YouTube Shorts |
 | **Ctrl+Shift+F** | Convert to standard video format | YouTube, Instagram, Facebook |
+
+---
+
+## 🆕 What's New in v2.2.0
+- **Auto-Unmute (IG & FB) + Persistent Unmute**: Added an **Auto-Unmute (IG & FB)** toggle in the popup, and fixed Instagram & Facebook Reels so unmuting a Reel persists when navigating to the next Reel (`ArrowDown` / Auto-Scroll).
+- **YouTube Shorts Action Bar Fix**: Updated YouTube Shorts button injection (`Auto Scroll` and `Convert`) to support YouTube's latest `reel-action-bar-view-model` layout.
+- **Popup Streamlining**: Removed the volume adjustment shortcut row from the popup for a cleaner shortcut reference.
 
 ---
 
